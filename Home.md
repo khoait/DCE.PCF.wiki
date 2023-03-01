@@ -4,10 +4,10 @@ This Github repository contains a collection of React-based components that prov
 
 
 ## 📐 Design Principles
-- Modern UI/UX: be consistent with design language in Power Apps using Fluent UI
-- Fast and Reliable: using modern front-end frameworks and libraries
-- Customizability: easy to customize with component props and Power Platform configurations
-- Free and open source
+- **Modern UI/UX**: be consistent with design language in Power Apps using Fluent UI
+- **Fast and Reliable**: using modern front-end frameworks and libraries
+- **Customizability**: easy to customize with component props and Power Platform configurations
+- **Free and open source**
 
 ## 📚 Components
 
