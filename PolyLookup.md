@@ -15,6 +15,9 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 - Optionally output selected as text
 
 ## Component Props
+
+<img src="https://user-images.githubusercontent.com/8686497/222184714-ee39699d-532e-4cf2-9351-5a0df7dd30ea.png" width="500" />
+
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
 | **Bound Field***       | bound | SingleLine.Text | The field to host the control and output value |
