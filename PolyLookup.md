@@ -6,7 +6,9 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 **Compatible**: ✅ Model Driven App
 
-**Type**: Field
+**Type**: Virtual
+
+**Template**: Field
 
 **Version**: 1.0.10. [Download](https://github.com/khoait/DCE.PCF/releases)
 
