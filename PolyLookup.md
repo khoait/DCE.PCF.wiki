@@ -4,12 +4,26 @@ PolyLookup is a multi-select control in Model Driven App. It allows users to sel
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
 
+**Compatible**: ✅ Model Driven App
+
+**Type**: Field
+
 ## Features
 - Supports various types of N-N relationships
 - Clean design
 - Minimal configuration
+- Optionally output selected as text
 
 ## Component Props
+| Property               | Usage | Type            | Description |
+| ---------------------- | ------| --------------- | ----------- | 
+| **Bound Field***       | bound | SingleLine.Text | The field to host the control and output value |
+| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.10_ |
+| **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
+| **Output Selected***   | input | Enum            | Whether the control should output selected items as text |
+| Sort By                | input | SingleLine.Text | Sort suggestions by attribute name with direction (asc/desc). Default: the Primary Name Attribute of the associated table ascending. Ex: temp_name or temp_name desc |
+
+** is a required prop
 
 ## Usage
 
@@ -50,12 +64,17 @@ Selected items are retrieved from the underlying relationship. When user selects
 
 When the field is set as read-only in form designer, the control is disabled respectively.
 
-<img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="700" />
-![image](https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png)
+<img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="500" />
 
+### Output selected items as text
 
+The control can output the selected items as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
+You can leverage this feature to handle the change event of the output field to add more logic when selected items are changed.
 
+This can be enabled optionally in the control properties.
+
+<img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
 ## CHANGELOG
 ### 1.0.10
