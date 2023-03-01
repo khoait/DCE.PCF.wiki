@@ -8,6 +8,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 **Type**: Field
 
+**Version**: 1.0.10. [Download](https://github.com/khoait/DCE.PCF/releases)
+
 ## Features
 - Supports various types of N-N relationships
 - Clean design
