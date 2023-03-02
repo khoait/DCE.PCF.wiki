@@ -20,7 +20,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 # Component Props
 
-<img src="https://user-images.githubusercontent.com/8686497/222184714-ee39699d-532e-4cf2-9351-5a0df7dd30ea.png" width="500" />
+<img src="https://user-images.githubusercontent.com/8686497/222184714-ee39699d-532e-4cf2-9351-5a0df7dd30ea.png" width="400" />
 
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
@@ -36,18 +36,18 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 ## Example
 
-<img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="900" />
+<img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
 
 ## Empty state
 
-<img src="https://user-images.githubusercontent.com/8686497/222136641-497d0d84-4901-4129-acd6-1b8ef1cba8fc.png" width="700" />
+<img src="https://user-images.githubusercontent.com/8686497/222136641-497d0d84-4901-4129-acd6-1b8ef1cba8fc.png" width="400" />
 
 "Course Categories" is automatically retrieved from Table Plural Name
 
 ## Suggestions
 
 ### Empty search term
-<img src="https://user-images.githubusercontent.com/8686497/222142259-1c6b9291-8201-499e-9f0c-1416f468fde2.png" width="700" />
+<img src="https://user-images.githubusercontent.com/8686497/222142259-1c6b9291-8201-499e-9f0c-1416f468fde2.png" width="400" />
 
 When user first clicks on the control and the search term is empty, it will load the first 50 records from the associated table.
 
@@ -57,7 +57,7 @@ The page size 50 is retrieved from the user's from personal settings.
 
 ### Search
 
-<img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="700" />
+<img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="400" />
 
 When user starts typing, the control will search for records having Primary Name Attribute starts with the search term from the associated table.
 
@@ -69,9 +69,7 @@ There is a 100ms delay before the control starts searching.
 
 The suggestion list can be sorted by one or more attributes in the associated table other than the default Primary Name attribute. This is helpful when you have a list of options that are not alphabetically sorted. List of sort attributes should be a comma-separated string and the sorting direction, ascending or descending, can be configure by adding `asc` or `desc` after the attribute name. For example, `storm_sortnumber, storm_name desc`
 
-<img src="https://user-images.githubusercontent.com/8686497/222450351-e9599918-e56f-4996-a8f3-025472e83f6a.png" width="400" />
-![image](https://user-images.githubusercontent.com/8686497/222451361-23968397-c99c-4bfc-942f-545f527e4912.png)
-
+<img src="https://user-images.githubusercontent.com/8686497/222451361-23968397-c99c-4bfc-942f-545f527e4912.png" width="400" />
 
 ## Selected items
 
@@ -81,7 +79,7 @@ Selected items are retrieved from the underlying relationship. When user selects
 
 When the field is set as read-only in form designer, the control is disabled respectively.
 
-<img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="500" />
+<img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="400" />
 
 ## Output selected items as text
 
