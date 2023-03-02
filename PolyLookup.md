@@ -1,4 +1,4 @@
-# PolyLookup Component
+# Overview 
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
@@ -12,13 +12,13 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 **Version**: 1.0.10. [Download](https://github.com/khoait/DCE.PCF/releases)
 
-## Features
+# Features
 - Supports various types of N-N relationships
 - Clean design
 - Minimal configuration
 - Optionally output selected as text
 
-## Component Props
+# Component Props
 
 <img src="https://user-images.githubusercontent.com/8686497/222184714-ee39699d-532e-4cf2-9351-5a0df7dd30ea.png" width="500" />
 
@@ -32,21 +32,21 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 ** is a required prop
 
-## Usage
+# Usage
 
-### Example
+## Example
 
 <img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="900" />
 
-### Empty state
+## Empty state
 
 <img src="https://user-images.githubusercontent.com/8686497/222136641-497d0d84-4901-4129-acd6-1b8ef1cba8fc.png" width="700" />
 
 "Course Categories" is automatically retrieved from Table Plural Name
 
-### Suggestions
+## Suggestions
 
-#### Empty search term
+### Empty search term
 <img src="https://user-images.githubusercontent.com/8686497/222142259-1c6b9291-8201-499e-9f0c-1416f468fde2.png" width="700" />
 
 When user first clicks on the control and the search term is empty, it will load the first 50 records from the associated table.
@@ -55,7 +55,7 @@ The page size 50 is retrieved from the user's from personal settings.
 
 <img src="https://user-images.githubusercontent.com/8686497/222157230-98d375d0-0d2b-4660-b50f-999f0f6b8bb0.png" width="400" />
 
-#### Search
+### Search
 
 <img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="700" />
 
@@ -63,17 +63,27 @@ When user starts typing, the control will search for records having Primary Name
 
 There is a 100ms delay before the control starts searching.
 
-### Selected items
+### Sorting
+
+<img src="https://user-images.githubusercontent.com/8686497/222450351-e9599918-e56f-4996-a8f3-025472e83f6a.png" width="400" />
+
+The suggestion list can be sorted by one or more attributes in the associated table other than the default Primary Name attribute. This is helpful when you have a list of options that are not alphabetically sorted. List of sort attributes should be a comma-separated string and the sorting direction, ascending or descending, can be configure by adding `asc` or `desc` after the attribute name. For example, `storm_sortnumber, storm_name desc`
+
+<img src="https://user-images.githubusercontent.com/8686497/222450351-e9599918-e56f-4996-a8f3-025472e83f6a.png" width="400" />
+![image](https://user-images.githubusercontent.com/8686497/222451361-23968397-c99c-4bfc-942f-545f527e4912.png)
+
+
+## Selected items
 
 Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user remove an item from the selected items, the control will delete the associated record in the relationship.
 
-### Disabled State
+## Disabled State
 
 When the field is set as read-only in form designer, the control is disabled respectively.
 
 <img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="500" />
 
-### Output selected items as text
+## Output selected items as text
 
 The control can output the selected items as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
@@ -83,11 +93,11 @@ This can be enabled optionally in the control properties.
 
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
-## CHANGELOG
-### 1.0.10
+# CHANGELOG
+## 1.0.10
 - First release
 
 
-## TODO
+# TODO
 1. Permission Handling
 2. Error Handling
