@@ -10,7 +10,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 **Template**: Field
 
-**Version**: 1.0.10. [Download](https://github.com/khoait/DCE.PCF/releases)
+**Version**: 1.0.11. [Download](https://github.com/khoait/DCE.PCF/releases)
 
 # Features
 - Supports various types of N-N relationships
@@ -28,7 +28,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.10_ |
 | **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
 | **Output Selected***   | input | Enum            | Whether the control should output selected items as text |
-| Sort By                | input | SingleLine.Text | Sort suggestions by attribute name with direction (asc/desc). Default: the Primary Name Attribute of the associated table ascending. Ex: temp_name or temp_name desc |
+| Sort By                | input | SingleLine.Text | Sort suggestions by attribute name with direction (asc/desc). Default: the Primary Name Attribute of 
+| Item Limit             | input | Whole.None      | Maximum number of selected items |
 
 ** is a required prop
 
