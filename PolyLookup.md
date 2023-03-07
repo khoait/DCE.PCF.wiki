@@ -10,7 +10,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 **Template**: Field
 
-**Version**: 1.0.11. [Download](https://github.com/khoait/DCE.PCF/releases)
+**Version**: 1.0.12. [Download](https://github.com/khoait/DCE.PCF/releases)
 
 # Features
 - Supports various types of N-N relationships
@@ -30,6 +30,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | **Output Selected***   | input | Enum            | Whether the control should output selected items as text |
 | Sort By                | input | SingleLine.Text | Sort suggestions by attribute name with direction (asc/desc). Default: the Primary Name Attribute of 
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
+| Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
 
 ** is a required prop
 
@@ -72,6 +73,19 @@ The suggestion list can be sorted by one or more attributes in the associated ta
 
 <img src="https://user-images.githubusercontent.com/8686497/222451361-23968397-c99c-4bfc-942f-545f527e4912.png" width="400" />
 
+### Quick Create
+
+<img src="https://user-images.githubusercontent.com/8686497/223473749-43e76637-5153-44a5-af84-41f716297a74.png" width="400" />
+
+The Quick Create button helps users quickly create a new option right in the current form without navigating away.
+
+#### Quick Create Form
+The Quick Create button can open the table's Quick Create Form, if **"Allow Quick Create" is enabled** in table settings and **a Quick Create form is created**.
+
+> **Important**: an additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
+
+If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
+
 ## Selected items
 
 Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user remove an item from the selected items, the control will delete the associated record in the relationship.
@@ -93,6 +107,12 @@ This can be enabled optionally in the control properties.
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
 # CHANGELOG
+## 1.0.12
+- Added Quick Create button
+
+## 1.0.11
+- Added page limit prop
+
 ## 1.0.10
 - First release
 
