@@ -1,22 +1,21 @@
 # Overview 
+![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
+![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
+![Template Field](https://img.shields.io/badge/Template-Field-informational)
+[![Version 1.0.13](https://img.shields.io/badge/Version-1.0.13-success)](https://github.com/khoait/DCE.PCF/releases)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
 
-**Compatible**: ✅ Model Driven App
-
-**Type**: Virtual
-
-**Template**: Field
-
-**Version**: 1.0.12. [Download](https://github.com/khoait/DCE.PCF/releases)
 
 # Features
 - Supports various types of N-N relationships
 - Clean design
 - Minimal configuration
+- Dynamic filtering
 - Optionally output selected as text
+
 
 # Component Props
 
@@ -28,11 +27,12 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.10_ |
 | **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
 | **Output Selected***   | input | Enum            | Whether the control should output selected items as text |
-| Sort By                | input | SingleLine.Text | Sort suggestions by attribute name with direction (asc/desc). Default: the Primary Name Attribute of 
+| Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
 
 ** is a required prop
+
 
 # Usage
 
@@ -86,15 +86,39 @@ The Quick Create button can open the table's Quick Create Form, if **"Allow Quic
 
 If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
 
+### Lookup View
+
+<img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
+
+The Lookup View definition will be used to filter the suggestion list. If it is blank or not found the control will fallback to use the OOTB Lookup View.
+This helps when you want to narrow down the suggestions list to some specific conditions.
+
+#### Dependent filtering with Dynamic Templating
+
+<img src="https://user-images.githubusercontent.com/8686497/225707800-25fc41f0-3eee-41c3-b7a9-b3f7ef8226cc.png" width="400" />
+
+Another advanced feature is dynamic templating. This helps you to insert data from the current record into your lookup field.
+
+Dynamic templating syntax: `{{ field_logical_name_on_form }}`
+
+With nested objects such as a Lookup field, you can access its id or name using `{{ lookup_field.id }}` or `{{ lookup_field.name }}`
+
+> **Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
+
+Reserved Token `{{PolyLookupSearch}}` is a placeholder for the search text of the control.
+
+
 ## Selected items
 
 Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user remove an item from the selected items, the control will delete the associated record in the relationship.
+
 
 ## Disabled State
 
 When the field is set as read-only in form designer, the control is disabled respectively.
 
 <img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="400" />
+
 
 ## Output selected items as text
 
@@ -106,7 +130,11 @@ This can be enabled optionally in the control properties.
 
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
+
 # CHANGELOG
+## 1.0.13
+- Added Dynamic Search Filter
+
 ## 1.0.12
 - Added Quick Create button
 
