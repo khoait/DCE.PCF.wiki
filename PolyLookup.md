@@ -90,8 +90,11 @@ If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
 
 <img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
 
-The Lookup View definition will be used to filter the suggestion list. If it is blank or not found the control will fallback to use the OOTB Lookup View.
+The Lookup View prop takes the name of a System View or your custom view of the associated table. The view definition will be used to filter the suggestion list. If it is blank or not found the control will fall back to use the OOTB Lookup View.
+
 This helps when you want to narrow down the suggestions list to some specific conditions.
+
+> **Note:** Make sure you don't have two or more views with the same name.
 
 #### Dependent filtering with Dynamic Templating
 
