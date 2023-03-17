@@ -3,6 +3,7 @@
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
 [![Version 1.0.13](https://img.shields.io/badge/Version-1.0.13-success)](https://github.com/khoait/DCE.PCF/releases)
+[![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
