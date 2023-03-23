@@ -2,25 +2,27 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-[![Version 1.0.13](https://img.shields.io/badge/Version-1.0.13-success)](https://github.com/khoait/DCE.PCF/releases)
+[![Version 1.0.14](https://img.shields.io/badge/Version-1.0.14-success)](https://github.com/khoait/DCE.PCF/releases)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
 
+<img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
 
 # Features
 - Supports various types of N-N relationships
 - Clean design
 - Minimal configuration
 - Dynamic filtering
+- Quick Create
 - Optionally output selected as text
 
 
 # Component Props
 
-<img src="https://user-images.githubusercontent.com/8686497/222184714-ee39699d-532e-4cf2-9351-5a0df7dd30ea.png" width="400" />
+<img src="https://user-images.githubusercontent.com/8686497/227265567-9ec51748-55fc-47c7-b8fe-bd984e5860f2.png" width="500" />
 
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
@@ -36,10 +38,6 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 
 # Usage
-
-## Example
-
-<img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
 
 ## Empty state
 
@@ -66,14 +64,6 @@ When user starts typing, the control will search for records having Primary Name
 
 There is a 100ms delay before the control starts searching.
 
-### Sorting
-
-<img src="https://user-images.githubusercontent.com/8686497/222450351-e9599918-e56f-4996-a8f3-025472e83f6a.png" width="400" />
-
-The suggestion list can be sorted by one or more attributes in the associated table other than the default Primary Name attribute. This is helpful when you have a list of options that are not alphabetically sorted. List of sort attributes should be a comma-separated string and the sorting direction, ascending or descending, can be configure by adding `asc` or `desc` after the attribute name. For example, `storm_sortnumber, storm_name desc`
-
-<img src="https://user-images.githubusercontent.com/8686497/222451361-23968397-c99c-4bfc-942f-545f527e4912.png" width="400" />
-
 ### Quick Create
 
 <img src="https://user-images.githubusercontent.com/8686497/223473749-43e76637-5153-44a5-af84-41f716297a74.png" width="400" />
@@ -83,7 +73,7 @@ The Quick Create button helps users quickly create a new option right in the cur
 #### Quick Create Form
 The Quick Create button can open the table's Quick Create Form, if **"Allow Quick Create" is enabled** in table settings and **a Quick Create form is created**.
 
-> **Important**: an additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
+> **❗ Important**: an additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
 
 If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
 
@@ -91,11 +81,11 @@ If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
 
 <img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
 
-The Lookup View prop takes the name of a System View or your custom view of the associated table. The view definition will be used to filter the suggestion list. If it is blank or not found the control will fall back to use the OOTB Lookup View.
+The Lookup View prop takes the name of a System View or your custom view of the associated table. The view definition will be used to _sort_ and _filter_ the suggestion list. If it is blank or not found the control will fall back to use the OOTB Lookup View.
 
-This helps when you want to narrow down the suggestions list to some specific conditions.
+This helps when you want to narrow down the suggestions list to some specific conditions and/or sort the suggestion list in a specific order.
 
-> **Note:** Make sure you don't have two or more views with the same name.
+> **📝 Note:** Make sure you don't have two or more views with the same name.
 
 #### Dependent filtering with Dynamic Templating
 
@@ -107,26 +97,25 @@ Dynamic templating syntax: `{{ field_logical_name_on_form }}`
 
 With nested objects such as a Lookup field, you can access its id or name using `{{ lookup_field.id }}` or `{{ lookup_field.name }}`
 
-> **Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
+> **❗ Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
 
 Reserved Token `{{PolyLookupSearch}}` is a placeholder for the search text of the control.
 
+#### Suggestion item details
+
+<img src="https://user-images.githubusercontent.com/8686497/227269233-a144236f-5bd8-4d89-89a6-5b52690e97f7.png" width="400" />
+
+The Lookup View is also used to show information in the suggestion list. When there are more than one columns in the view, there will be a toggle button to show/hide more details for each suggestion item.
 
 ## Selected items
 
-Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user remove an item from the selected items, the control will delete the associated record in the relationship.
+Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user removes an item from the selected items, the control will delete the associated record in the relationship.
 
+Because of this, the component can't update the relationship in create form directly before the record is saved. You'll need to handle this case by yourself. I'll work on away to help you with this in a future release.
 
-## Disabled State
+### Output selected items as text
 
-When the field is set as read-only in form designer, the control is disabled respectively.
-
-<img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="400" />
-
-
-## Output selected items as text
-
-The control can output the selected items as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
+The selected items can be output as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
 You can leverage this feature to handle the change event of the output field to add more logic when selected items are changed.
 
@@ -134,8 +123,19 @@ This can be enabled optionally in the control properties.
 
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
+## Disabled State
+
+When the field is set as read-only in form designer, the control is disabled respectively.
+
+<img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="400" />
+
+## Limitation
+- Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 
 # CHANGELOG
+## 1.0.14
+- Added suggestion item details using Lookup View
+
 ## 1.0.13
 - Added Dynamic Search Filter
 
