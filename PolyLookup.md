@@ -117,18 +117,16 @@ Because of this, the component can't update the relationship in create form dire
 ### Output selected items as text
 
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
+
 The selected items can be output as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
 You can leverage this feature to handle the change event of the output field to add more logic when selected items are changed.
 
 This can be enabled optionally in the control properties.
 
-
-
 ### Output selected items as a JSON array
 
-![image](https://user-images.githubusercontent.com/8686497/227786765-5abd1bb7-039b-4a4b-b332-6a33d1745cb6.png)
-
+<img src="https://user-images.githubusercontent.com/8686497/227786765-5abd1bb7-039b-4a4b-b332-6a33d1745cb6.png" width="400" />
 
 Additionally, the selected items can be output as a JSON array with the below schema. You'll need to specify what field you want to output the result to in the `Output Selected Field`.
 
