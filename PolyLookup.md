@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-[![Version 1.0.14](https://img.shields.io/badge/Version-1.0.14-success)](https://github.com/khoait/DCE.PCF/releases)
+[![Version 1.0.14](https://img.shields.io/badge/Version-1.0.15-success)](https://github.com/khoait/DCE.PCF/releases)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -29,7 +29,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | **Bound Field***       | bound | SingleLine.Text | The field to host the control and output value |
 | **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.10_ |
 | **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
-| **Output Selected***   | input | Enum            | Whether the control should output selected items as text |
+| **Should Output Selected Text**   | input | Enum            | Whether the control should output selected items as text |
+| Output Selected Field  | input | SingleLine.Text | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
 | Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
@@ -111,17 +112,40 @@ The Lookup View is also used to show information in the suggestion list. When th
 
 Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user removes an item from the selected items, the control will delete the associated record in the relationship.
 
-Because of this, the component can't update the relationship in create form directly before the record is saved. You'll need to handle this case by yourself. I'll work on away to help you with this in a future release.
+Because of this, the component can't update the relationship in create form directly before the record is saved. You'll need to handle this case by yourself using output selected items feature below.
 
 ### Output selected items as text
 
+<img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 The selected items can be output as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
 You can leverage this feature to handle the change event of the output field to add more logic when selected items are changed.
 
 This can be enabled optionally in the control properties.
 
-<img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
+
+
+### Output selected items as a JSON array
+
+![image](https://user-images.githubusercontent.com/8686497/227786765-5abd1bb7-039b-4a4b-b332-6a33d1745cb6.png)
+
+
+Additionally, the selected items can be output as a JSON array with the below schema. You'll need to specify what field you want to output the result to in the `Output Selected Field`.
+
+```
+[{
+  "id": "<Selected item Guid>",
+  "name": "<Selected item name>"
+},
+{
+  "id": "<Selected item Guid>",
+  "name": "<Selected item name>"
+}]
+```
+
+You must use this feature if you want to use the component in the create form. Then create a plugin triggered after the record is saved/created, the plugin should associate the current record with selected records stored in the JSON array.
+
+> **📝 Note**: you don't need to handle this on update because the component can update the relationship directly when the current record already exists.
 
 ## Disabled State
 
@@ -133,6 +157,9 @@ When the field is set as read-only in form designer, the control is disabled res
 - Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 
 # CHANGELOG
+## 1.0.15
+- Added prop to output selected items as a JSON array
+
 ## 1.0.14
 - Added suggestion item details using Lookup View
 
