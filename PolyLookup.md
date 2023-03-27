@@ -88,6 +88,8 @@ This helps when you want to narrow down the suggestions list to some specific co
 
 > **📝 Note:** Make sure you don't have two or more views with the same name.
 
+> **❗ Important**: Lookup View may not work if it's too long/complex with lots of conditions. This is because the component is using the FetchXML in the Lookup View to retrieve data using Web API `GET` method and the maximum length of the URL is about 8000 characters. But the fetchxml will need to be URL encoded, so we only have about 4600 characters maximum for the actual FetchXML. It should be enough in most cases.
+
 #### Dependent filtering with Dynamic Templating
 
 <img src="https://user-images.githubusercontent.com/8686497/225707800-25fc41f0-3eee-41c3-b7a9-b3f7ef8226cc.png" width="400" />
@@ -152,7 +154,8 @@ When the field is set as read-only in form designer, the control is disabled res
 <img src="https://user-images.githubusercontent.com/8686497/222163408-64884fba-0473-4b89-91e5-a5c8ddc04796.png" width="400" />
 
 ## Limitation
-- Association doesn't work in create form as related records can only be linked when the current record exists after saved.
+- ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
+- ❌ Lookup View may not work if it's too long/complex with lots of conditions
 
 # CHANGELOG
 ## 1.0.15
