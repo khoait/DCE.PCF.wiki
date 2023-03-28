@@ -135,11 +135,13 @@ Additionally, the selected items can be output as a JSON array with the below sc
 ```
 [{
   "id": "<Selected item Guid>",
-  "name": "<Selected item name>"
+  "name": "<Selected item name>",
+  "etn": "<Selected item entity name>"
 },
 {
   "id": "<Selected item Guid>",
-  "name": "<Selected item name>"
+  "name": "<Selected item name>",
+  "etn": "<Selected item entity name>"
 }]
 ```
 
