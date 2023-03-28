@@ -27,7 +27,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
 | **Bound Field***       | bound | SingleLine.Text | The field to host the control and output value |
-| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.10_ |
+| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.x_ |
 | **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
 | **Should Output Selected Text**   | input | Enum            | Whether the control should output selected items as text |
 | Output Selected Field  | input | SingleLine.Text | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
