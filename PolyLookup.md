@@ -168,7 +168,7 @@ When the field is set as read-only in form designer, the control is disabled res
 ## 1.0.13
 - Added Dynamic Search Filter
 
-## 1.0.12 - _latest_ [![Latest Release](https://img.shields.io/badge/latest-v1.0.0.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.0.12 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.0.1-success)](https://github.com/khoait/DCE.PCF/releases)
 - Added Quick Create button
 
 ## 1.0.11
