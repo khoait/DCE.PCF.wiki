@@ -76,7 +76,7 @@ The Quick Create button can open the table's Quick Create Form, if **"Allow Quic
 
 > **❗ Important**: an additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
 
-If "Allow Quick Create" isn't enabled, the main form will be used as a dialog.
+If "Allow Quick Create" table setting isn't enabled, the main form will be used as a dialog.
 
 ### Lookup View
 
