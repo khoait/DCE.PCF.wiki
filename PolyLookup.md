@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-[![Version 1.0.14](https://img.shields.io/badge/Version-1.0.15-success)](https://github.com/khoait/DCE.PCF/releases)
+![Version 1.0.15](https://img.shields.io/badge/Version-1.0.15-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -167,7 +167,7 @@ When the field is set as read-only in form designer, the control is disabled res
 ## 1.0.13
 - Added Dynamic Search Filter
 
-## 1.0.12
+## 1.0.12 - _latest_ [![Latest Release](https://img.shields.io/badge/latest-v1.0.0.1-success)](https://github.com/khoait/DCE.PCF/releases)
 - Added Quick Create button
 
 ## 1.0.11
