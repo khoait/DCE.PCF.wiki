@@ -156,6 +156,7 @@ When the field is set as read-only in form designer, the control is disabled res
 ## Limitation
 - ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
+- ❌ No pagination. Dropdown only shows options in the first page, page size is set in User's Personal Settings, 50 by default.
 
 # CHANGELOG
 ## 1.0.15
