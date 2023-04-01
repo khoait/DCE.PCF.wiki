@@ -174,7 +174,7 @@ When the field is set as read-only in form designer, the control is disabled res
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
 
 # CHANGELOG
-## 1.0.16
+## 1.0.16 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.1.0-success)](https://github.com/khoait/DCE.PCF/releases)
 - Added load more button for paging
 
 ## 1.0.15
@@ -186,7 +186,7 @@ When the field is set as read-only in form designer, the control is disabled res
 ## 1.0.13
 - Added Dynamic Search Filter
 
-## 1.0.12 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.0.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.0.12
 - Added Quick Create button
 
 ## 1.0.11
