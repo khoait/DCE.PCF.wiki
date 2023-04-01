@@ -2,12 +2,14 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.0.15](https://img.shields.io/badge/Version-1.0.15-success)
+![Version 1.0.16](https://img.shields.io/badge/Version-1.0.16-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
+
+> **📝 Note: only OOTB N:N relationship is available in _v1.0.x_**
 
 <img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
 
@@ -110,6 +112,18 @@ Reserved Token `{{PolyLookupSearch}}` is a placeholder for the search text of th
 
 The Lookup View is also used to show information in the suggestion list. When there are more than one columns in the view, there will be a toggle button to show/hide more details for each suggestion item.
 
+#### Pagination
+
+<img src="https://user-images.githubusercontent.com/8686497/229295565-c967f525-9dcd-4428-a697-4b23669ef59c.png" width="400" />
+
+The suggestion list only shows the first page of the results. The "Load more" button is available and the bottom of the list. Clicking the button will load the second page and add results to the list, and the button won't be available until users start searching again. There are indications at the end of the list to show if there are more results or not.
+
+This is for the component to perform better and provide a better user experience as users need to refine the list using the search box instead of browsing through multiple pages in the suggestion list.
+
+<img src="https://user-images.githubusercontent.com/8686497/229296060-b8a90930-fcbd-4ed1-908a-71f4fece5944.png" width="400" />
+
+<img src="https://user-images.githubusercontent.com/8686497/229296080-ac7bff7b-da05-4f62-9cb0-8052e29ce3ae.png" width="400" />
+
 ## Selected items
 
 Selected items are retrieved from the underlying relationship. When user selects an item from the suggestion list, the control will create a new associated record in the relationship. And when user removes an item from the selected items, the control will delete the associated record in the relationship.
@@ -158,9 +172,11 @@ When the field is set as read-only in form designer, the control is disabled res
 ## Limitation
 - ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
-- ❌ No pagination. Dropdown only shows options in the first page, page size is set in User's Personal Settings, 50 by default.
 
 # CHANGELOG
+## 1.0.16
+- Added load more button for paging
+
 ## 1.0.15
 - Added prop to output selected items as a JSON array
 
