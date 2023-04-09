@@ -173,6 +173,8 @@ When the field is set as read-only in form designer, the control is disabled res
 
 <img src="https://user-images.githubusercontent.com/8686497/230455466-7f44613b-df84-43a1-b5f9-09a22b367009.png" width="400" />
 
+`Should Output Selected Text` should be enabled for this to work
+
 ## Limitation
 - ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
