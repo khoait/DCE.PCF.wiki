@@ -180,6 +180,7 @@ When the field is set as read-only in form designer, the control is disabled res
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
 - ❌ Bulk edit is not supported
 - ❌ Can't output selected items larger than output field's maximum length
+- ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
 ## 1.0.17 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.1.1-success)](https://github.com/khoait/DCE.PCF/releases)
