@@ -161,6 +161,10 @@ Additionally, the selected items can be output as a JSON array with the below sc
 
 You must use this feature if you want to use the component in the create form. Then create a plugin triggered after the record is saved/created, the plugin should associate the current record with selected records stored in the JSON array.
 
+Please see the sample plugin under `Samples` folder [here](https://github.com/khoait/DCE.PCF/blob/88779d48e1f65cd6e8e1b6f9da47012c1bf5d28d/Samples/DCE.PCF/DCE.PCF.Plugins/AssociatePolyLookup.cs)
+
+https://github.com/khoait/DCE.PCF/blob/88779d48e1f65cd6e8e1b6f9da47012c1bf5d28d/Samples/DCE.PCF/DCE.PCF.Plugins/AssociatePolyLookup.cs#L67-L80
+
 > **📝 Note**: you don't need to handle this on update because the component can update the relationship directly when the current record already exists.
 
 ## Disabled State
