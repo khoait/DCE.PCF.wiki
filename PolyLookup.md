@@ -2,14 +2,14 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.0.17](https://img.shields.io/badge/Version-1.0.17-success)
+![Version 1.1.0](https://img.shields.io/badge/Version-1.1.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
 
-> **📝 Note: only OOTB N:N relationship is available in _v1.0.x_**
+> **📝 Note: only OOTB N:N and Custom N:N relationships are available in _v1.1.x_**
 
 <img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
 
@@ -24,21 +24,38 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 # Component Props
 
-<img src="https://user-images.githubusercontent.com/8686497/227265567-9ec51748-55fc-47c7-b8fe-bd984e5860f2.png" width="500" />
+<img src="https://user-images.githubusercontent.com/8686497/231826928-11ad49bf-0312-49e4-a2d1-88353f5d9567.png" width="500" />
 
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
-| **Bound Field***       | bound | SingleLine.Text | The field to host the control and output value |
-| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many is supported in v1.0.x_ |
-| **Relationship Name*** | input | SingleLine.Text | the many-to-many relationship name |
-| **Should Output Selected Text**   | input | Enum            | Whether the control should output selected items as text |
-| Output Selected Field  | input | SingleLine.Text | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
+| **Bound Field***       | bound | SingleLine.Text / SingleLine.TextArea / MultipleLine  | The field to host the control and output value |
+| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many and Custom N-N are supported in v1.1.x_ |
+| **Relationship Name*** | input | SingleLine.Text | N-N: The relationship schema name to the associated table. Custom N-N: The relationship schema name from the current table to the intermediate table. |
+| **Relationship 2 Name*** _(required for Custom N-N)_ | input | SingleLine.Text | N-N: Not applicable. Custom N-N: The relationship schema name from the intermediate table to the associated table. |
+| **Should Output Selected Text***   | input | Enum            | Whether the control should output selected items as text |
+| Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
 | Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
 
 ** is a required prop
 
+## Sample Table Relationships
+
+### N:N
+
+```mermaid
+erDiagram
+    COURSE }o--o{ CATEGORY : relationship_1
+```
+
+### Custom N:N
+
+```mermaid
+erDiagram
+    STUDENT ||--o{ ENROLLMENT : relationship_1
+    CLASS ||--o{ ENROLLMENT : relationship_2
+```
 
 # Usage
 
@@ -185,7 +202,11 @@ When the field is set as read-only in form designer, the control is disabled res
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
-## 1.0.17 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.1.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.1.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.2.0-success)](https://github.com/khoait/DCE.PCF/releases)
+- Supports Custom N:N relationship type
+- Added ability to search using a System View for Lookup View
+
+## 1.0.17
 - Fix JSON output in the create form
 
 ## 1.0.16
