@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.1.1](https://img.shields.io/badge/Version-1.1.1-success)
+![Version 1.1.2](https://img.shields.io/badge/Version-1.1.2-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -202,7 +202,11 @@ When the field is set as read-only in form designer, the control is disabled res
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
-## 1.1.1 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.2.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.1.2 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.2.2-success)](https://github.com/khoait/DCE.PCF/releases)
+Fixed a bug in custom N-N mode, selected items is not showing when associated table primary id column and intersect table lookup column have different logical names.
+Fixed a bug where suggestion list is not showing when lookup view name is blank.
+
+## 1.1.1
 - Fixed a bug where selected values are replicated when there are more than one PolyLookup components on the form.
 
 ## 1.1.0
