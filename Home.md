@@ -12,3 +12,4 @@ This Github repository contains a collection of React-based components that prov
 ## 📚 Components
 
 1. [**PolyLookup**](https://github.com/khoait/DCE.PCF/wiki/PolyLookup): Multi-select lookup supporting different type of many-to-many relationships.
+2. [**Lookdown**](https://github.com/khoait/DCE.PCF/wiki/Lookdown): A new way of lookup
