@@ -5,7 +5,9 @@
 ![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
-Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
+Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
+
+
 
 <img src="https://github.com/khoait/DCE.PCF/assets/8686497/c151a295-1655-4f13-8048-98159fdcd2cf" width="800" alt="lookdown component screenshot"/>
 
@@ -40,9 +42,22 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 
 <img src="https://github.com/khoait/DCE.PCF/assets/8686497/e8c46390-7308-438d-8549-995fe49245cc" width="500" alt="simple dropdown" />
 
+
+Show options as a normal dropdown. Data is retrieved from a view selected in the lookup field properties. The view definition will be used to sort and filter the dropdown list. If no view or more than one views are selected, the OOTB Lookup view will be used to retrieve data.
+
+<img width="200" alt="lookup view" src="https://github.com/khoait/DCE.PCF/assets/8686497/33b54835-a904-4def-94c7-fd501749e06b">
+
+
+> 📝 **Note**: There is no paging when loading data. The component will only load maximum 5000 records. This should be enough for most configuration/reference data table cases.
+
 ## Grouping
 
 <img width="500" alt="lookdown grouping" src="https://github.com/khoait/DCE.PCF/assets/8686497/59d8182a-8c79-41b6-98db-951b66365d1b">
+
+
+Grouping can be done by specifying a column in the lookup table to be used as group header.
+
+> 📝 **Note**: The component does not attempt to order the groups. The groups are presented on a 'first come, first served' basis. For example if grouping by country, and the first row is for country 'Ireland', then the first displayed group will be 'Ireland'.
 
 ## Show Icon
 
@@ -50,10 +65,16 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 
 <img width="500" alt="lookdown option table icon" src="https://github.com/khoait/DCE.PCF/assets/8686497/44663fd9-d314-47cc-abd5-f484bebf109f">
 
+If showing table icon, the Modern Image (.svg) will be used preferably if exists, otherwise if icon size is set to Large, 32x32 icon will be used if exists, else 16x16 icon will be used.
 
 ### Record image
 
 <img width="500" alt="look down option record icon" src="https://github.com/khoait/DCE.PCF/assets/8686497/5d308c1a-7c89-4f09-8122-c5cc2c622ceb">
+
+The control will use the image from the Primary Image Attribute configured in the lookup table.
+
+<img width="400" alt="look down option record icon" src="https://github.com/khoait/DCE.PCF/assets/8686497/170dab21-dbdc-45fc-97af-7b4b3257ba4a">
+
 
 ### Large icon
 
@@ -62,13 +83,38 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 
 ## Dynamic Filter
 
+When you want to filter data dynamically or depend on other fields on the form, you can use templating tokens to insert data to view filter dynamically.
+
+Templating token syntax: `{{ field_logical_name_on_form }}`
+
+Templating tokens can be used in: **Lookup View filter** or **Custom Filter property**
+
+> ❗ **Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
+
 ### Use View Configuration
 
+<img width="400" alt="view filter" src="https://github.com/khoait/DCE.PCF/assets/8686497/0dca33de-5c8f-4f7e-bbc8-f69887285a67">
+
+The sample filter above shows how dynamic tokens can be inserted. The view is filtered for all counties that have province value matching address line 3 or address line 4 on the Student form.
+
+It's better to create an additional view to be used in the lookdown component so it won't affect other views. Because if users open a view with templating tokens directly, it will just show an empty view as tokens are treated as normal text values.
+
+If you don't want empty views or want to reuse existing views and want to add custom filter, you can use Custom Filter prop below.
 
 ### Use Custom Filter
 
 <img width="400" alt="custom filter prop" src="https://github.com/khoait/DCE.PCF/assets/8686497/e857c3a5-60b8-4c09-81e1-b9e78d6717f5">
 
+sample custom filter in the screenshot above:
+
+```xml
+<filter><condition attribute="storm_provincecode" operator="eq" value="{{ storm_provincecode }}"/></filter>
+```
+This add an additional condition to filter for all counties that have province same as the province field on the form.
+
+You can add your custom filter node with templating tokens in the custom filter property of the component as a static text.
+
+Or you can bind the custom filter property to a hidden field on the form, then use form script to populate the hidden field with a custom filter dynamically, the filter can even contain templating tokens if you want.
 
 <img width="500" alt="custom filter prop" src="https://github.com/khoait/DCE.PCF/assets/8686497/8f42a60b-626f-49f3-a36a-35d02536e42f">
 
