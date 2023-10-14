@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.0.0](https://img.shields.io/badge/Version-1.0.0-success)
+![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
@@ -124,7 +124,10 @@ Or you can bind the custom filter property to a hidden field on the form, then u
 
 # CHANGELOG
 
-## 1.0.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.3.0-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.0.1 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.3.1-success)](https://github.com/khoait/DCE.PCF/releases)
+- fixed control display error in form editor
+
+## 1.0.0
 - First release
 
 
