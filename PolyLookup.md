@@ -30,8 +30,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | ---------------------- | ------| --------------- | ----------- | 
 | **Bound Field***       | bound | SingleLine.Text / SingleLine.TextArea / MultipleLine  | The field to host the control and output value |
 | **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. _Only Many-to-many and Custom N-N are supported in v1.1.x_ |
-| **Relationship Name*** | input | SingleLine.Text | N-N: The relationship schema name to the associated table. Custom N-N: The relationship schema name from the current table to the intermediate table. |
-| **Relationship 2 Name*** _(required for Custom N-N)_ | input | SingleLine.Text | N-N: Not applicable. Custom N-N: The relationship schema name from the intermediate table to the associated table. |
+| **Relationship Name*** | input | SingleLine.Text | N-N: The relationship name to the associated table. Custom N-N: The relationship name from the current table to the intermediate table. |
+| **Relationship 2 Name*** _(required for Custom N-N)_ | input | SingleLine.Text | N-N: Not applicable. Custom N-N: The relationship name from the intermediate table to the associated table. |
 | **Should Output Selected Text***   | input | Enum            | Whether the control should output selected items as text |
 | Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
 | Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
@@ -39,6 +39,14 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
 
 ** is a required prop
+
+> 📝 Note: Please use the relationship name, not the relationship table name
+
+**Sample Relationship Names**
+
+<img atl="relationship name" src="https://github.com/khoait/DCE.PCF/assets/8686497/78bf4ba6-14a1-43f8-a611-4e406086481c" width="400" />
+
+<img atl="relationship name classic" src="https://github.com/khoait/DCE.PCF/assets/8686497/95525b27-6a6a-48f1-8306-6ee01d7fc60d" width="400" />
 
 ## Sample Table Relationships
 
