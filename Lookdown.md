@@ -2,11 +2,10 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-success)
+![Version 1.1.0](https://img.shields.io/badge/Version-1.1.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
-
 
 
 <img src="https://github.com/khoait/DCE.PCF/assets/8686497/c151a295-1655-4f13-8048-98159fdcd2cf" width="800" alt="lookdown component screenshot"/>
@@ -19,6 +18,8 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 - Options grouping
 - Option icon with entity icon or record image
 - Dynamic filtering
+- Dynamic display text
+- Advanced commands
 
 # Component Props
 
@@ -27,11 +28,16 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 
 | Property             | Usage | Type            | Description |
 | -------------------- | ------| --------------- | ----------- | 
-| **Bound Field***     | bound | Lookup          | The lookup field that the component is bound to |
+| **Lookup Field***     | bound | Lookup          | The lookup field that the component is bound to |
 | Custom Filter        | input | Single Line Text / Multiple Lines Text | Additional filter to be added to the Lookup view. Custom filter should be serialized as a FetchXML <filter> node. |
 | Group By Field       | input | Single Line Text | The logical name of the column form the lookup table that is used to group the options |
+| Option Display Template | input | Single Line Text | Dynamic template to display option text. |
+| Selected Option Display Template | input | Single Line Text | Dynamic template to display selected option text. Default to option text if not provided. |
 | Show Icon            | input | Enum            | None / Use Entity Icon / Use Record Image. Whether to show an icon in option item. Default: None |
 | Icon Size            | input | Enum            | Normal / Large. Icon size applicable when showing icon. Default: Normal |
+| Open Record Command  | input | Enum            | No / Inline / Dialog. Show command button to open the lookup record. Default: No. |
+| Quick Create Command | input | Enum            | Yes / No. Show command to quick create new option. Default: No. |
+| Lookup Panel Command | input | Enum            | Yes / No. Show command to open the Lookup Panel. Default: No. |
 
 ** is a required prop
 
@@ -110,7 +116,7 @@ sample custom filter in the screenshot above:
 ```xml
 <filter><condition attribute="storm_provincecode" operator="eq" value="{{ storm_provincecode }}"/></filter>
 ```
-This add an additional condition to filter for all counties that have province same as the province field on the form.
+This add an additional condition to filter for all counties that have the same province as the province field on the form.
 
 You can add your custom filter node with templating tokens in the custom filter property of the component as a static text.
 
@@ -118,13 +124,30 @@ Or you can bind the custom filter property to a hidden field on the form, then u
 
 <img width="500" alt="custom filter prop" src="https://github.com/khoait/DCE.PCF/assets/8686497/8f42a60b-626f-49f3-a36a-35d02536e42f">
 
+## Dynamic Option Display Text Template
+
+Options text and selected option text can be dynamically configured using templating tokens.
+
+Columns in the lookup table are used as templating tokens. For example, for a lookup to the Contact table, you can have different display text for options and selected option:
+
+- Option Display Template : `{{ fullname }} ({{ emailaddress1 }})`
+- Selected Option Display Template : `{{ fullname }} - {{ emailaddress1 }}`
+
+If the selected option display template is not provided, option display template will be used.
+
+If both templates are not provided, Primary Attribute of the lookup table will be used.
 
 ## Limitation
 - ❌ No paging for large dataset
+- ❌ English only
 
 # CHANGELOG
 
-## 1.0.1 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.3.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.1.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.4.0-success)](https://github.com/khoait/DCE.PCF/releases)
+- Option display text template
+- Open record, quick create, lookup panel commands
+
+## 1.0.1
 - fixed control display error in form editor
 
 ## 1.0.0
@@ -134,3 +157,4 @@ Or you can bind the custom filter property to a hidden field on the form, then u
 # TODO
 1. Permission Handling
 2. Error Handling
+3. Localization
