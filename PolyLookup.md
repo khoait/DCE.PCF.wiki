@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.2.2](https://img.shields.io/badge/Version-1.2.2-success)
+![Version 1.3.0](https://img.shields.io/badge/Version-1.3.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -35,6 +35,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
+| Language Pack Path     | input | SingleLine.Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/PolyLookup.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
 
@@ -208,17 +209,22 @@ When the field is set as read-only in form designer, the control is disabled res
 
 `Should Output Selected Text` should be enabled for this to work
 
+## Language
+(TODO)
+
 ## Limitation
 - ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
 - ❌ Lookup View may not work if it's too long/complex with lots of conditions
 - ❌ Bulk edit is not supported
 - ❌ Can't output selected items larger than output field's maximum length
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
-- ❌ English only
 
 # CHANGELOG
 
-## 1.2.2 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.4.1-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.3.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+- added language support
+
+## 1.2.2
 - fixed dynamic templating variables not refreshing cache causing suggestion results loaded incorrectly
 - fixed selected values not loaded in inactive form
 
