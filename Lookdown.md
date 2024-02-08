@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.1.0](https://img.shields.io/badge/Version-1.1.0-success)
+![Version 1.2.0](https://img.shields.io/badge/Version-1.2.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
@@ -38,6 +38,7 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 | Open Record Command  | input | Enum            | No / Inline / Dialog. Show command button to open the lookup record. Default: No. |
 | Quick Create Command | input | Enum            | Yes / No. Show command to quick create new option. Default: No. |
 | Lookup Panel Command | input | Enum            | Yes / No. Show command to open the Lookup Panel. Default: No. |
+| Language Pack Path   | input | Single Line Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/Lookdown.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
 
@@ -137,13 +138,18 @@ If the selected option display template is not provided, option display template
 
 If both templates are not provided, Primary Attribute of the lookup table will be used.
 
+## Language
+(TODO)
+
 ## Limitation
 - ❌ No paging for large dataset
 - ❌ English only
 
 # CHANGELOG
+## 1.2.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+- added language support
 
-## 1.1.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.4.0-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.1.0 
 - Option display text template
 - Open record, quick create, lookup panel commands
 
