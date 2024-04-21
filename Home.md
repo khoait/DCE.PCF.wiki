@@ -13,3 +13,4 @@ This Github repository contains a collection of React-based components that prov
 
 1. [**PolyLookup**](https://github.com/khoait/DCE.PCF/wiki/PolyLookup): Multi-select lookup supporting different type of many-to-many relationships.
 2. [**Lookdown**](https://github.com/khoait/DCE.PCF/wiki/Lookdown): A new way of lookup
+3. [**TimePicker**](https://github.com/khoait/DCE.PCF/wiki/TimePicker): TimePicker displays the time part of a DateTime field and supports quick values from a dropdown
