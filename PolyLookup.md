@@ -24,6 +24,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 <img src="https://user-images.githubusercontent.com/8686497/231826928-11ad49bf-0312-49e4-a2d1-88353f5d9567.png" width="500" />
 
+
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
 | **Bound Field***       | bound | SingleLine.Text / SingleLine.TextArea / MultipleLine  | The field to host the control and output value |
@@ -39,7 +40,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 ** is a required prop
 
-> 📝 Note: Please use the relationship name, not the relationship table name
+> [!NOTE]
+> Please use the relationship name, not the relationship table name, see below samples
 
 **Sample Relationship Names**
 
@@ -108,7 +110,8 @@ The Quick Create button helps users quickly create a new option right in the cur
 #### Quick Create Form
 The Quick Create button can open the table's Quick Create Form, if **"Allow Quick Create" is enabled** in table settings and **a Quick Create form is created**.
 
-> **❗ Important**: an additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
+> [!IMPORTANT]
+> An additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
 
 If "Allow Quick Create" table setting isn't enabled, the main form will be used as a dialog.
 
@@ -120,9 +123,11 @@ The Lookup View prop takes the name of a System View or your custom view of the 
 
 This helps when you want to narrow down the suggestions list to some specific conditions and/or sort the suggestion list in a specific order.
 
-> **📝 Note:** Make sure you don't have two or more views with the same name.
+> [!NOTE]
+> Make sure you don't have two or more views with the same name.
 
-> **❗ Important**: Lookup View may not work if it's too long/complex with lots of conditions. This is because the component is using the FetchXML in the Lookup View to retrieve data using Web API `GET` method and the maximum length of the URL is about 8000 characters. But the fetchxml will need to be URL encoded, so we only have about 4600 characters maximum for the actual FetchXML. It should be enough in most cases.
+> [!IMPORTANT]
+> Lookup View may not work if it's too long/complex with lots of conditions. This is because the component is using the FetchXML in the Lookup View to retrieve data using Web API `GET` method and the maximum length of the URL is about 8000 characters. But the fetchxml will need to be URL encoded, so we only have about 4600 characters maximum for the actual FetchXML. It should be enough in most cases.
 
 #### Dependent filtering with Dynamic Templating
 
@@ -134,7 +139,8 @@ Dynamic templating syntax: `{{ field_logical_name_on_form }}`
 
 With nested objects such as a Lookup field, you can access its id or name using `{{ lookup_field.id }}` or `{{ lookup_field.name }}`
 
-> **❗ Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
+> [!IMPORTANT]
+> The fields you want to insert to the Lookup View must be available on the form, either visible or invisible
 
 Reserved Token `{{PolyLookupSearch}}` is a placeholder for the search text of the control.
 
@@ -195,7 +201,8 @@ You must use this feature if you want to use the component in the create form. T
 
 Please see the sample plugin under `Samples` folder [here](https://github.com/khoait/DCE.PCF/blob/88779d48e1f65cd6e8e1b6f9da47012c1bf5d28d/Samples/DCE.PCF/DCE.PCF.Plugins/AssociatePolyLookup.cs)
 
-> **📝 Note**: you don't need to handle this on update because the component can update the relationship directly when the current record already exists.
+> [!NOTE]
+> You don't need to handle this on update because the component can update the relationship directly when the current record already exists.
 
 ## Disabled State
 
