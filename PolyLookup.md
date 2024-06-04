@@ -43,7 +43,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 > [!NOTE]
 > Please use the relationship name, not the relationship table name, see below samples
 
-**Sample Relationship Names**
+## Sample Relationship Names
 
 <img atl="relationship name" src="https://github.com/khoait/DCE.PCF/assets/8686497/78bf4ba6-14a1-43f8-a611-4e406086481c" width="400" />
 
