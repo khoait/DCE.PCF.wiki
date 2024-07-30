@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.3.0](https://img.shields.io/badge/Version-1.3.0-success)
+![Version 1.5.0](https://img.shields.io/badge/Version-1.5.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -28,20 +28,21 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
 | **Bound Field***       | bound | SingleLine.Text / SingleLine.TextArea / MultipleLine  | The field to host the control and output value |
-| **Relationship Type*** | input | Enum            | Many to many / Custom N-N / Connection. |
+| **Relationship Type*** | input | Enum (Yes/No)   | Many to many / Custom N-N / Connection. |
 | **Relationship Name*** | input | SingleLine.Text | N-N: The relationship name to the associated table. Custom N-N: The relationship name from the current table to the intermediate table. Connection: Connected From relationship name |
 | **Relationship 2 Name*** _(required for Custom N-N and Connection)_ | input | SingleLine.Text | N-N: Not applicable. Custom N-N: The relationship name from the intermediate table to the associated table. Connection: Connected To relationship name |
 | **Should Output Selected Text***   | input | Enum            | Whether the control should output selected items as text |
 | Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
-| Lookup View            | input | SingleLine.Text | The view name for the suggestion list when searching. Default: use system Lookup View when empty or not found |
+| Lookup View            | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | Lookup View configuration. Value can be a static text or bound to a field on the form, the value can be: 1 - a FetchXML, 2 - a OData URL to a column of a record containing a FetchXML, 3 - An environment variable logical name containing a FetchXML, 4 - System View name |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
+| Tag Action             | input | Enum (None/Open Inline/Open Dialog/Open Inline (intersect relationship)/Open Dialog intersect relationship)   | Perform an action when a tag is clicked. Default: None |
 | Language Pack Path     | input | SingleLine.Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/PolyLookup.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
 
-> [!NOTE]
-> Please use the relationship name, not the relationship table name, see below samples
+> [!IMPORTANT]
+> Please use the **relationship name**, not the **relationship table name**, see below samples
 
 ## Sample Relationship Names
 
@@ -97,7 +98,7 @@ The page size 50 is retrieved from the user's from personal settings.
 
 <img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="400" />
 
-When user starts typing, the control will search for records having Primary Name Attribute starts with the search term from the associated table.
+When search token `{{PolyLookupSearch}}` is not present in Lookup View (see Dynamic Templating section below), the control will search for records having Primary Name Attribute starts with the search term from the associated table. And wildcard search using `*` is also supported by default in this case. For example, `*ABC` will return records having name contains ABC.
 
 There is a 100ms delay before the control starts searching.
 
@@ -119,12 +120,56 @@ If "Allow Quick Create" table setting isn't enabled, the main form will be used 
 
 <img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
 
-The Lookup View prop takes the name of a System View or your custom view of the associated table. The view definition will be used to _sort_ and _filter_ the suggestion list. If it is blank or not found the control will fall back to use the OOTB Lookup View.
+Look View is where we configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
 
-This helps when you want to narrow down the suggestions list to some specific conditions and/or sort the suggestion list in a specific order.
+From v1.0.5.0, Lookup View becomes more powerful. Besides System View name, we have more ways to provide a FetchXML:
+- Static FetchXML: FetchXML can be stored as text in the control property.
+- OData URL: The OData URL to retrieve a single column that contains the FetchXML. For example, `/new_myconfigurations(00000000-0000-0000-0000-000000000001)/new_value`. See more here: [https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value?WT.mc_id=DX-MVP-5004717)
+- Environment Variable: FetchXML can be stored in an environment variable. See more here: [https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables?WT.mc_id=DX-MVP-5004717)
+- System View Name: Same as previous versions.
+- Binding to a form field: This is useful when you want to construct a FetchXML with your own logic.
+
+With this flexibility, we don't need to create empty System Views if you don't want to.
+
+The control will determine the Lookup View Configuration based on the below flow:
+
+```mermaid
+flowchart TD
+    VALUE[LookupView value] --> IS_FETCH{contains < fetch>?}
+    IS_FETCH -->|Yes| FETCH[use value as is]
+    FETCH --> X
+    IS_FETCH -->|No| IS_ODATA{contains odata url?}
+    IS_ODATA -->|Yes| ODATA[use value returned from odata]
+    ODATA --> X
+    IS_ODATA -->|No| SEARCH_EV[search environment variable]
+    SEARCH_EV --> IS_EV{found?}
+    IS_EV -->|Yes| EV[use ev fetchxml]
+    EV --> X
+    IS_EV -->|No| SEARCH_VIEW[search view name]
+    SEARCH_VIEW --> IS_VIEW{found?}
+    IS_VIEW -->|Yes| VIEW[use view fetchxml]
+    VIEW --> X
+    IS_VIEW -->|No| DEFAULT[use default lookup view]
+    DEFAULT --> X(((End)))
+```
+
+#### Static FetchXML
+[TODO]
+
+#### OData URL
+[TODO]
+
+#### Environment Variable
+[TODO]
+
+#### System View Name
+[TODO]
 
 > [!NOTE]
 > Make sure you don't have two or more views with the same name.
+
+#### Binding to a form field
+[TODO]
 
 > [!IMPORTANT]
 > Lookup View may not work if it's too long/complex with lots of conditions. This is because the component is using the FetchXML in the Lookup View to retrieve data using Web API `GET` method and the maximum length of the URL is about 8000 characters. But the fetchxml will need to be URL encoded, so we only have about 4600 characters maximum for the actual FetchXML. It should be enough in most cases.
@@ -227,8 +272,13 @@ When the field is set as read-only in form designer, the control is disabled res
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
+## 1.5.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+- dynamic Lookup View configuration.
+- clickable selected item tags when control is readonly.
+- wildcard search when default search is used.
+- fixed a bug where underline character (`_`) is escaped when `LIKE` operators (`contains`, `begins with`, `ends with`) are used in filter
 
-## 1.3.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.3.0 
 - added language support
 
 ## 1.2.2
@@ -282,6 +332,7 @@ When the field is set as read-only in form designer, the control is disabled res
 
 
 # TODO
-1. Permission Handling
-2. Error Handling
-3. Localization
+1. ⏹️ Permission Handling
+2. ✅ Error Handling
+3. ✅ Localization
+4. ⏹️ unit test & code coverage
