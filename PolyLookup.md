@@ -98,7 +98,9 @@ The page size 50 is retrieved from the user's from personal settings.
 
 <img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="400" />
 
-When search token `{{PolyLookupSearch}}` is not present in Lookup View (see Dynamic Templating section below), the control will search for records having Primary Name Attribute starts with the search term from the associated table. And wildcard search using `*` is also supported by default in this case. For example, `*ABC` will return records having name contains ABC.
+When search token `{{PolyLookupSearch}}` is not present in Lookup View (see Dynamic Templating section below), the control will use default search by Primary Name attribute for records that start with the search term from the associated table. And wildcard search using `*` is also supported by default in this case. For example, `*ABC` will return records having name contains ABC.
+
+Note that Wildcard Search is not applied when Default Search is not used. This is to respect whatever filter condition operator that you specify in your FetchXML with the `{{PolyLookupSearch}}`.
 
 There is a 100ms delay before the control starts searching.
 
