@@ -98,9 +98,60 @@ The page size 50 is retrieved from the user's from personal settings.
 
 <img src="https://user-images.githubusercontent.com/8686497/222158545-85bd2d75-5517-4a59-a8ae-5e36d4a7ebae.png" width="400" />
 
-When search token `{{PolyLookupSearch}}` is not present in Lookup View (see Dynamic Templating section below), the control will use default search by Primary Name attribute for records that start with the search term from the associated table. And wildcard search using `*` is also supported by default in this case. For example, `*ABC` will return records having name contains ABC.
+When search token `{{PolyLookupSearch}}` is not present in Lookup View (see Dynamic Templating section below), the control will use default search by Primary Name attribute for records that start with the search term from the associated table. And wildcard search using `*` is also supported by default in this case. For example, `*ABC` will return records having the primary name contains ABC.
 
 Note that Wildcard Search is not applied when Default Search is not used. This is to respect whatever filter condition operator that you specify in your FetchXML with the `{{PolyLookupSearch}}`.
+
+For example, given the below FetchXML which filters for active Course Categories
+```xml
+<fetch>
+  <entity name="storm_coursecategory">
+    <attribute name="storm_name"/>
+    <attribute name="storm_sortnumber"/>
+    <attribute name="storm_description"/>
+    <order attribute="storm_sortnumber" descending="false"/>
+    <filter type="and">
+      <condition attribute="statecode" operator="eq" value="0"/>
+    </filter>
+  </entity>
+</fetch>
+```
+
+There is no `{{PolyLookupSearch}}` token in the query. When user enters this search text `*at*2`, the Default Search with wildcard search on the primary name attribute will be added and the query becomes like this
+```xml
+<fetch>
+  <entity name="storm_coursecategory">
+    <attribute name="storm_name"/>
+    <attribute name="storm_sortnumber"/>
+    <attribute name="storm_description"/>
+    <order attribute="storm_sortnumber" descending="false"/>
+    <filter type="and">
+      <condition attribute="statecode" operator="eq" value="0"/>
+      <condition attribute="storm_name" operator="like" value="%at%2%"/>
+    </filter>
+  </entity>
+</fetch>
+```
+This will return all categories that contain `at<any thing in between>2`
+
+<img src="https://github.com/user-attachments/assets/d6cfec35-445e-438a-a823-0db567488cf4" width="400" />
+
+In some cases, you may want to search on one or more columns other than the primary name, then you can pass a query like this
+```xml
+<fetch>
+  <entity name="storm_coursecategory">
+    <attribute name="storm_name"/>
+    <attribute name="storm_sortnumber"/>
+    <attribute name="storm_description"/>
+    <order attribute="storm_sortnumber" descending="false"/>
+    <filter type="and">
+      <condition attribute="statecode" operator="eq" value="0"/>
+      <condition attribute="storm_description" operator="like" value="%{{PolyLookupSearch}}%"/>
+    </filter>
+  </entity>
+</fetch>
+```
+This will return all categories that have the description containing the search text. Primary name filter won't be added, and the `*` wildcard won't apply in the search text. This can be improved in future releases.
 
 There is a 100ms delay before the control starts searching.
 
@@ -122,13 +173,13 @@ If "Allow Quick Create" table setting isn't enabled, the main form will be used 
 
 <img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
 
-Look View is where we configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
+Look View property is where we configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
 
 From v1.0.5, Lookup View becomes more powerful. Besides System View name, we have more ways to provide a FetchXML:
 - Static FetchXML: FetchXML can be stored as text in the control property.
-- OData URL: The OData URL to retrieve a single column that contains the FetchXML. For example, `/new_myconfigurations(00000000-0000-0000-0000-000000000001)/new_value`. See more here: [https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value?WT.mc_id=DX-MVP-5004717)
-- Environment Variable: FetchXML can be stored in an environment variable. See more here: [https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables?WT.mc_id=DX-MVP-5004717)
-- System View Name: Same as previous versions.
+- OData URL: an OData URL to retrieve a single column that contains the FetchXML. For example, `/new_myconfigurations(00000000-0000-0000-0000-000000000001)/new_value`. See more here: [https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value?WT.mc_id=DX-MVP-5004717)
+- Environment Variable: FetchXML can be stored in an environment variable. Learn more about environment variable here: [https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables?WT.mc_id=DX-MVP-5004717)
+- View Name: a system view name. Same as previous versions.
 - Binding to a form field: This is useful when you want to construct a FetchXML with your own logic.
 
 With this flexibility, we don't need to create empty System Views if you don't want to.
@@ -156,7 +207,11 @@ flowchart TD
 ```
 
 #### Static FetchXML
-[TODO]
+you can pass a static FetchXML directly to the Lookup View property like this
+
+<img atl="static fetchxml in classic form editor" src="https://github.com/user-attachments/assets/f6fa8598-5532-4ed9-8c49-6cc8f44c11c1" width="400" />
+
+<img atl="static fetchxml in modern form editor" src="https://github.com/user-attachments/assets/b1c44296-bbd1-4927-8688-9295cccac737" width="400" />
 
 #### OData URL
 [TODO]
