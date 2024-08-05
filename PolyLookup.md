@@ -173,16 +173,16 @@ If "Allow Quick Create" table setting isn't enabled, the main form will be used 
 
 <img src="https://user-images.githubusercontent.com/8686497/225704562-48216dbe-67dd-4f1f-81ca-abaadfb5ae17.png" width="400" />
 
-Look View property is where we configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
+Look View property is where you configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
 
-From v1.0.5, Lookup View becomes more powerful. Besides System View name, we have more ways to provide a FetchXML:
+From v1.0.5, Lookup View becomes more powerful. Besides System View name, there are more ways to provide a FetchXML:
 - Static FetchXML: FetchXML can be stored as text in the control property.
 - OData URL: an OData URL to retrieve a single column that contains the FetchXML. For example, `/new_myconfigurations(00000000-0000-0000-0000-000000000001)/new_value`. See more here: [https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value?WT.mc_id=DX-MVP-5004717)
 - Environment Variable: FetchXML can be stored in an environment variable. Learn more about environment variable here: [https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables?WT.mc_id=DX-MVP-5004717)
 - View Name: a system view name. Same as previous versions.
 - Binding to a form field: This is useful when you want to construct a FetchXML with your own logic.
 
-With this flexibility, we don't need to create empty System Views if you don't want to.
+With this flexibility, you don't need to create empty System Views if you don't want to.
 
 The control will determine the Lookup View Configuration based on the below flow:
 
@@ -213,14 +213,51 @@ you can pass a static FetchXML directly to the Lookup View property like this
 
 <img atl="static fetchxml in modern form editor" src="https://github.com/user-attachments/assets/b1c44296-bbd1-4927-8688-9295cccac737" width="400" />
 
+Please note there is a maximum length depends on the type and form editor you choose:
+
+|                  | Classic editor | Modern editor |
+| ---------------- | -------------- | ------------- |
+| SingleLine.Text  | 160            | 100           |
+| SingleLine.TextArea  | 2052       | 2000          |
+| Multiple lines of text  | 2052    | 1048576       |
+
+
 #### OData URL
-[TODO]
+You can store the FetchXML in any table column. And you can pass the query to the control using the single-property-value OData URL. For example, given a Custom Configuration table record to store the same static FetchXml above like this
+
+<img atl="custom configuration record" src="https://github.com/user-attachments/assets/cb9df362-fea3-41e1-bc83-e9e79e3e0cb8" width="800" />
+
+The fetchXml is stored in the `storm_value` field on the form. Then you can pass this query to the control like this
+- full URL: `https://org941f632d.crm4.dynamics.com/api/data/v9.2/storm_customconfigurations(8F990A4A-4653-EF11-BFE3-000D3A445FE3)/storm_value`
+- relative URL: `/api/data/v9.2/storm_customconfigurations(8F990A4A-4653-EF11-BFE3-000D3A445FE3)/storm_value`
+- shorter relative URL: `/storm_customconfigurations(8F990A4A-4653-EF11-BFE3-000D3A445FE3)/storm_value`
+
+<img atl="Odata URL in classic editor" src="https://github.com/user-attachments/assets/642d256c-94dc-4adb-930a-b5fdba5fb74f" width="400" />
+
+<img atl="Odata URL in modern editor" src="https://github.com/user-attachments/assets/7c450964-68f9-4856-86a9-2b6d20f75adf" width="400" />
 
 #### Environment Variable
-[TODO]
+The FetchXML can be stored in an environment variable like this
+
+<img atl="fetchxml in environment variable" src="https://github.com/user-attachments/assets/94d7d337-4f44-469e-b644-429fee1cfde7" width="300" />
+
+Then you can pass the query to the control using either the logical name or display name of the environment variable.
+
+<img atl="environment variable as lookup view" src="https://github.com/user-attachments/assets/a6f5f3a8-b308-4ed7-9451-394bbcbfa31f" width="300" />
+
+Note that the maximum length in Envrionment Variable is only 2000
 
 #### System View Name
-[TODO]
+
+You can create a normal system view using the view editor
+
+<img atl="lookup view" src="https://github.com/user-attachments/assets/c1795f3a-7356-4d00-8b3d-bf0e0da1b212" width="300" />
+
+Then pass the view name to the control
+
+<img atl="view name as lookup view" src="https://github.com/user-attachments/assets/0ac71c93-49ce-48a8-b7b8-dae64f7cbdab" width="300" />
+
+If the view is not found, the default system look up view of the table will be used.
 
 > [!NOTE]
 > Make sure you don't have two or more views with the same name.
