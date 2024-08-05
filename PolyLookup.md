@@ -356,7 +356,21 @@ When the field is set as read-only in form designer, the control is disabled res
 `Should Output Selected Text` should be enabled for this to work
 
 ## Language
-(TODO)
+
+you can add your own language by passing a URL to a .resx web resource to the `Language Pack Path` property.
+
+you can use the default English language pack here [PolyLookup.1033.resx](https://github.com/khoait/DCE.PCF/blob/main/PolyLookupComponent/PolyLookup/strings/PolyLookup.1033.resx) as the template to create a new resx web resource in your environment, then update the value in your language. 
+
+you can use this VS Code extension to help you edit the resx web resource in a user interface https://marketplace.visualstudio.com/items?itemName=DominicVonk.vscode-resx-editor
+
+For example, the resx web resource looks like this
+
+<img alt="resx web resource" src="https://github.com/user-attachments/assets/40799980-dc7f-4225-bbb6-b8085d1ca973" width="400" />
+
+the value passed to the `Language Pack Path` can be relative and won't need the environment part. it looks like this:
+```
+/WebResources/storm_/resx/PolyLookup.1031.resx
+```
 
 ## Limitation
 - ❌ Association doesn't work in create form as related records can only be linked when the current record exists after saved.
