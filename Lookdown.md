@@ -29,7 +29,7 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 | Property             | Usage | Type            | Description |
 | -------------------- | ------| --------------- | ----------- | 
 | **Lookup Field***     | bound | Lookup          | The lookup field that the component is bound to |
-| Custom Filter        | input | Single Line Text / Multiple Lines Text | Additional filter to be added to the Lookup view. Custom filter should be serialized as a FetchXML <filter> node. |
+| Custom Filter        | input | Single Line Text / Multiple Lines Text | Additional filter to be added to the Lookup view. Custom filter should be serialized as a FetchXML `<filter>` node. |
 | Group By Field       | input | Single Line Text | The logical name of the column form the lookup table that is used to group the options |
 | Option Display Template | input | Single Line Text | Dynamic template to display option text. |
 | Selected Option Display Template | input | Single Line Text | Dynamic template to display selected option text. Default to option text if not provided. |
@@ -94,7 +94,9 @@ When you want to filter data dynamically or depend on other fields on the form, 
 
 Templating token syntax: `{{ field_logical_name_on_form }}`
 
-Templating tokens can be used in: **Lookup View filter** or **Custom Filter property**
+With complex values such as a Lookup field, you can access its id or name using `{{ lookup_field.id }}` or `{{ lookup_field.name }}`
+
+Templating tokens can be used in both **Lookup View filter** and **Custom Filter property**
 
 > ❗ **Important**: the fields you want to insert to the Lookup View must be available on the form, either visible or invisible
 
@@ -102,11 +104,11 @@ Templating tokens can be used in: **Lookup View filter** or **Custom Filter prop
 
 <img width="400" alt="view filter" src="https://github.com/khoait/DCE.PCF/assets/8686497/0dca33de-5c8f-4f7e-bbc8-f69887285a67">
 
-The sample filter above shows how dynamic tokens can be inserted. The view is filtered for all counties that have province value matching address line 3 or address line 4 on the Student form.
+The sample filter above shows how dynamic tokens can be inserted. The view is filtered for all counties with province value matching address line 3 or address line 4 on the Student form.
 
 It's better to create an additional view to be used in the lookdown component so it won't affect other views. Because if users open a view with templating tokens directly, it will just show an empty view as tokens are treated as normal text values.
 
-If you don't want empty views or want to reuse existing views and want to add custom filter, you can use Custom Filter prop below.
+If you don't want empty views or want to reuse existing views and want to add a custom filter, you can use `Custom Filter` prop below.
 
 ### Use Custom Filter
 
@@ -117,7 +119,7 @@ sample custom filter in the screenshot above:
 ```xml
 <filter><condition attribute="storm_provincecode" operator="eq" value="{{ storm_provincecode }}"/></filter>
 ```
-This add an additional condition to filter for all counties that have the same province as the province field on the form.
+This adds an additional condition to filter for all counties that have the same province as the province field on the form.
 
 You can add your custom filter node with templating tokens in the custom filter property of the component as a static text.
 
@@ -129,7 +131,7 @@ Or you can bind the custom filter property to a hidden field on the form, then u
 
 Options text and selected option text can be dynamically configured using templating tokens.
 
-Columns in the lookup table are used as templating tokens. For example, for a lookup to the Contact table, you can have different display text for options and selected option:
+Columns in the lookup table are used as templating tokens. For example, for a lookup to the Contact table, you can have different display text for options and selected options:
 
 - Option Display Template : `{{ fullname }} ({{ emailaddress1 }})`
 - Selected Option Display Template : `{{ fullname }} - {{ emailaddress1 }}`
@@ -139,11 +141,27 @@ If the selected option display template is not provided, option display template
 If both templates are not provided, Primary Attribute of the lookup table will be used.
 
 ## Language
-(TODO)
+
+you can add your own language by passing a URL to a .resx web resource to the `Language Pack Path` property.
+
+you can use the default English language pack here [PolyLookup.1033.resx](https://github.com/khoait/DCE.PCF/blob/main/LookdownComponent/Lookdown/strings/Lookdown.1033.resx) as the template to create a new resx web resource in your environment, then update the value in your language. 
+
+you can use this VS Code extension to help you edit the resx web resource in a user interface https://marketplace.visualstudio.com/items?itemName=DominicVonk.vscode-resx-editor
+
+For example, the resx web resource looks like this
+
+```
+https://<org>.crm.dynamics.com/WebResources/storm_/resx/Lookdown.1066.resx
+```
+
+the value passed to the `Language Pack Path` can be relative and won't need the environment part. it looks like this:
+```
+/WebResources/storm_/resx/Lookdown.1066.resx
+```
+
 
 ## Limitation
 - ❌ No paging for large dataset
-- ❌ English only
 
 # CHANGELOG
 ## 1.2.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
@@ -161,6 +179,7 @@ If both templates are not provided, Primary Attribute of the lookup table will b
 
 
 # TODO
-1. Permission Handling
-2. Error Handling
-3. Localization
+1. ⏹️ Permission Handling
+2. ⏹️ Error Handling
+3. ✅ Localization
+4. ⏹️ Unit tests
