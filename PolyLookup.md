@@ -263,7 +263,7 @@ If the view is not found, the default system lookup view of the table will be us
 > Make sure you don't have two or more views with the same name.
 
 #### Binding to a form field
-✨ Binding lookup view configuration to a form field is like the "infinity gauntlet". You have all of the power from the above "gems", plus the ability to "react" to the field value changes.
+✨ Binding lookup view configuration to a form field is like the **"Infinity Gauntlet"**. You have all of the power from the above "gems", plus the ability to "react" to the field value changes.
 
 That means when you bind the lookup view property to a field on the form. The field value will be used to determine the fetchxml to filter the dropdown options. When the field value changes, the filter will also be refreshed accordingly. The field value can be anything from the above options: your own custom fetchxml, odata URL, environment variable name, or a system view name. and of course, dynamic templating is supported in all options.
 
