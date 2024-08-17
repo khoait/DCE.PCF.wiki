@@ -257,13 +257,24 @@ Then pass the view name to the control
 
 <img atl="view name as lookup view" src="https://github.com/user-attachments/assets/0ac71c93-49ce-48a8-b7b8-dae64f7cbdab" width="300" />
 
-If the view is not found, the default system look up view of the table will be used.
+If the view is not found, the default system lookup view of the table will be used.
 
 > [!NOTE]
 > Make sure you don't have two or more views with the same name.
 
 #### Binding to a form field
-[TODO]
+✨ Binding lookup view configuration to a form field is like the "infinity gauntlet". You have all of the power from the above "gems", plus the ability to "react" to the field value changes.
+
+That means when you bind the lookup view property to a field on the form. The field value will be used to determine the fetchxml to filter the dropdown options. When the field value changes, the filter will also be refreshed accordingly. The field value can be anything from the above options: your own custom fetchxml, odata URL, environment variable name, or a system view name. and of course, dynamic templating is supported in all options.
+
+Now depending on how flexible your requirement is, you can update the bind field value with your logic, even _mix and match_ the options, for example:
+- populate bind field value with "view name 1" initially, when something happened on the form, set the value to "view name 2", etc..., or
+- if (some condition), use "env variable 1", else if (some other condition), use "env variable 2", else use "view name 1", or
+- use this `<fetch>...</fetch>` by default, if (some condition), update the fetch, else if (some condition), use "view name 1"
+
+Note that you can use dynamic templating in all your fetchxml, doesn't matter where the fetch is stored. so you don't need to create new views/variables/fetch if it can be done using dynamic templating.
+
+You can see the possibilities are endless. The only limitation is your imagination! ✨
 
 > [!IMPORTANT]
 > Lookup View may not work if it's too long/complex with lots of conditions. This is because the component is using the FetchXML in the Lookup View to retrieve data using Web API `GET` method and the maximum length of the URL is about 8000 characters. But the fetchxml will need to be URL encoded, so we only have about 4600 characters maximum for the actual FetchXML. It should be enough in most cases.
@@ -288,6 +299,8 @@ Reserved Token `{{PolyLookupSearch}}` is a placeholder for the search text of th
 <img src="https://user-images.githubusercontent.com/8686497/227269233-a144236f-5bd8-4d89-89a6-5b52690e97f7.png" width="400" />
 
 The Lookup View is also used to show information in the suggestion list. When there are more than one columns in the view, there will be a toggle button to show/hide more details for each suggestion item.
+
+If you are not using system view as lookup view, the list of columns and the order to display depends on your fetchxml.
 
 #### Pagination
 
