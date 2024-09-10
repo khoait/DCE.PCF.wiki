@@ -162,7 +162,7 @@ There is a 100ms delay before the control starts searching.
 The Quick Create button helps users quickly create a new option right in the current form without navigating away.
 
 #### Quick Create Form
-The Quick Create button can open the table's Quick Create Form, if **"Allow Quick Create" is enabled** in table settings and **a Quick Create form is created**.
+The Quick Create button can open the table's Quick Create Form, if **"Allow Quick Create" is enabled** in table settings and **a Quick Create form is created** and **the Quick Create form is added to the model driven app**
 
 > [!IMPORTANT]
 > An additional requirement for Quick Create Form to display is that there must be a lookup to the associated table and the lookup field is required. After you verified that the Quick Create Form is shown correctly by clicking the Quick Create button, you can safely delete the lookup field if you don't need it.
