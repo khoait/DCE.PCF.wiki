@@ -2,13 +2,14 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.2.0](https://img.shields.io/badge/Version-1.2.0-success)
+![Version 1.3.0](https://img.shields.io/badge/Version-1.3.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
 
 
-<img src="https://github.com/khoait/DCE.PCF/assets/8686497/c151a295-1655-4f13-8048-98159fdcd2cf" width="800" alt="lookdown component screenshot"/>
+<img src="https://github.com/user-attachments/assets/cfefd5e6-fc6d-48c4-94a1-7e1f21922f18" width="800" alt="lookdown component screenshot"/>
+
 
 
 # Features
@@ -164,7 +165,13 @@ the value passed to the `Language Pack Path` can be relative and won't need the 
 - ❌ No paging for large dataset
 
 # CHANGELOG
-## 1.2.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+
+## 1.3.0
+- supports new look
+- fixed a bug where dropdown doesn't refresh when dependent fields change
+- added clear button
+
+## 1.2.0
 - added language support
 
 ## 1.1.0 
