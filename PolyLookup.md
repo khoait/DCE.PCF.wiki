@@ -2,14 +2,15 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.5.0](https://img.shields.io/badge/Version-1.5.0-success)
+![Version 1.6.0](https://img.shields.io/badge/Version-1.6.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
 
 PolyLookup control supports various types of relationships such as OOTB N-N relationship, custom N-N relationship, and N-N using Connection table.
 
-<img src="https://user-images.githubusercontent.com/8686497/222137928-3ede4dc2-4276-4afc-9d9c-57d181e30365.png" width="800" />
+<img src="https://github.com/user-attachments/assets/a995c95a-4c5f-4d19-9309-70d41819a8c7" width="800" />
+
 
 # Features
 - Supports various types of N-N relationships
@@ -35,6 +36,7 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
 | Lookup View            | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | Lookup View configuration. Value can be a static text or bound to a field on the form, the value can be: 1 - a FetchXML, 2 - a OData URL to a column of a record containing a FetchXML, 3 - An environment variable logical name containing a FetchXML, 4 - System View name |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
+| Show Icon              | input | Enum (None / Use Entity Icon / Use Record Image). Default: None | Whether to show an icon in option item. |
 | Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
 | Tag Action             | input | Enum (None/Open Inline/Open Dialog/Open Inline (intersect relationship)/Open Dialog intersect relationship)   | Perform an action when a tag is clicked. Default: None |
 | Language Pack Path     | input | SingleLine.Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/PolyLookup.1033.resx), to be used as Language Pack. Default to English if not provided. |
@@ -76,12 +78,6 @@ erDiagram
 ```
 
 # Usage
-
-## Empty state
-
-<img src="https://user-images.githubusercontent.com/8686497/222136641-497d0d84-4901-4129-acd6-1b8ef1cba8fc.png" width="400" />
-
-"Course Categories" is automatically retrieved from Table Plural Name
 
 ## Suggestions
 
@@ -393,7 +389,12 @@ the value passed to the `Language Pack Path` can be relative and won't need the 
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
-## 1.5.0 - _latest_ [![Latest Release](https://img.shields.io/badge/release-v1.0.5.0-success)](https://github.com/khoait/DCE.PCF/releases)
+## 1.6.0
+- supports new look
+- added tag icon
+- selected items won't show up in dropdown list again to avoid duplication
+
+## 1.5.0
 - dynamic Lookup View configuration.
 - clickable selected item tags when control is readonly.
 - wildcard search when default search is used.
