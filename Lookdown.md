@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.3.0](https://img.shields.io/badge/Version-1.3.0-success)
+![Version 1.3.1](https://img.shields.io/badge/Version-1.3.1-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
@@ -165,6 +165,9 @@ the value passed to the `Language Pack Path` can be relative and won't need the 
 - ❌ No paging for large dataset
 
 # CHANGELOG
+
+## 1.3.1
+- fixed minor bugs
 
 ## 1.3.0
 - supports new look
