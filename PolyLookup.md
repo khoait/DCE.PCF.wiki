@@ -1,6 +1,6 @@
 # Overview 
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
-![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
+![Type standard](https://img.shields.io/badge/Type-Standard-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
 ![Version 1.6.1](https://img.shields.io/badge/Version-1.6.1-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
