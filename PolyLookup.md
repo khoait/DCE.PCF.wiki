@@ -39,8 +39,8 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 | Show Icon              | input | Enum <br> `None` `Use Entity Icon` `Use Record Image`. Default: `None` | Whether to show an icon in option item. |
 | Allow Quick Create     | input | Enum <br> `Yes` `No`   | Enable or disable the Quick Create button |
 | Tag Action             | input | Enum `None` `Open Inline` `Open Dialog` `Open Inline (intersect relationship)` `Open Dialog intersect relationship`   | Perform an action when a tag is clicked. Default: None |
-| selectedItemTemplate   | input | SingleLine.Text | Dynamic template to display selected option text. Default to the first column in the lookup view if not provided. |
-| showOptionDetails      | input | Enum <br>`Collapsed` `Expanded` `Tooltip` | Option to show more details in suggestion list. Default: Collapsed. |
+| Selected Item Template | input | SingleLine.Text | Dynamic template to display selected option text. Default to the first column in the lookup view if not provided. |
+| Show Option Details    | input | Enum <br>`Collapsed` `Expanded` `Tooltip` | Option to show more details in suggestion list. Default: Collapsed. |
 | Language Pack Path     | input | SingleLine.Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/PolyLookup.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
@@ -318,11 +318,19 @@ Selected items are retrieved from the underlying relationship. When user selects
 
 Because of this, the component can't update the relationship in create form directly before the record is saved. You'll need to handle this case by yourself using output selected items feature below.
 
+### Selected Item Text
+
+From v1.7.0, the first column in the Lookup View will be used as selected item text, this allows some flexibility to control which column should be displayed as selected text.
+
+Optionally, you can provide a template in `Selected Item Template` to customize the selected item text. 
+
+For example, with `{{ new_aliasname }} ({{ new_email }})`, the selected item text will be displayed as "Contact Alias Name (test@local.com)".
+
 ### Output selected items as text
 
 <img src="https://user-images.githubusercontent.com/8686497/222165377-60823008-8f46-40f2-bc52-4836399f1461.png" width="400" />
 
-The selected items can be output as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
+The selected items display text, as discussed in the previous section, can be output as a comma-separated string to the Bound Field. When the selected items are changed, output will be updated accordingly.
 
 You can leverage this feature to handle the change event of the output field to add more logic when selected items are changed.
 
@@ -337,12 +345,12 @@ Additionally, the selected items can be output as a JSON array with the below sc
 ```
 [{
   "id": "<Selected item Guid>",
-  "name": "<Selected item name>",
+  "name": "<Selected item text>",
   "etn": "<Selected item entity name>"
 },
 {
   "id": "<Selected item Guid>",
-  "name": "<Selected item name>",
+  "name": "<Selected item text>",
   "etn": "<Selected item entity name>"
 }]
 ```
