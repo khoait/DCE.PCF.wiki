@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type Virtual](https://img.shields.io/badge/Type-Virtual-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.3.1](https://img.shields.io/badge/Version-1.3.1-success)
+![Version 1.3.3](https://img.shields.io/badge/Version-1.3.3-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 Lookdown is a simplified way to reference data in a table in Model Driven App. The OOTB Lookup control requires users to type or click the search icon to open the dropdown list. Lookdown control saves users a click by opening a dropdown list right away. Hence it's best to use for simple reference/configuration table lookup. It also provides advanced features such as dynamic filter, grouping, and showing option icon.
@@ -30,15 +30,15 @@ Lookdown is a simplified way to reference data in a table in Model Driven App. T
 | Property             | Usage | Type            | Description |
 | -------------------- | ------| --------------- | ----------- | 
 | **Lookup Field***     | bound | Lookup          | The lookup field that the component is bound to |
-| Custom Filter        | input | Single Line Text / Multiple Lines Text | Additional filter to be added to the Lookup view. Custom filter should be serialized as a FetchXML `<filter>` node. |
+| Custom Filter        | input | Single Line Text <br> Multiple Lines Text | Additional filter to be added to the Lookup view. Custom filter should be serialized as a FetchXML `<filter>` node. |
 | Group By Field       | input | Single Line Text | The logical name of the column form the lookup table that is used to group the options |
 | Option Display Template | input | Single Line Text | Dynamic template to display option text. |
 | Selected Option Display Template | input | Single Line Text | Dynamic template to display selected option text. Default to option text if not provided. |
-| Show Icon            | input | Enum            | None / Use Entity Icon / Use Record Image. Whether to show an icon in option item. Default: None |
-| Icon Size            | input | Enum            | Normal / Large. Icon size applicable when showing icon. Default: Normal |
-| Open Record Command  | input | Enum            | No / Inline / Dialog. Show command button to open the lookup record. Default: No. |
-| Quick Create Command | input | Enum            | Yes / No. Show command to quick create new option. Default: No. |
-| Lookup Panel Command | input | Enum            | Yes / No. Show command to open the Lookup Panel. Default: No. |
+| Show Icon            | input | Enum <br> `None` `Use Entity Icon` `Use Record Image` | Whether to show an icon in option item. Default: None |
+| Icon Size            | input | Enum <br> `Normal` `Large`  | Icon size applicable when showing icon. Default: Normal |
+| Open Record Command  | input | Enum <br> `No` `Inline` `Dialog` | Show command button to open the lookup record. Default: No. |
+| Quick Create Command | input | Enum <br> `Yes` `No` | Show command to quick create new option. Default: No. |
+| Lookup Panel Command | input | Enum <br> `Yes` `No` | Show command to open the Lookup Panel. Default: No. |
 | Language Pack Path   | input | Single Line Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/Lookdown.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
@@ -165,6 +165,8 @@ the value passed to the `Language Pack Path` can be relative and won't need the 
 - ❌ No paging for large dataset
 
 # CHANGELOG
+## 1.3.3
+- fixed disabled style
 
 ## 1.3.1
 - fixed minor bugs
