@@ -2,7 +2,7 @@
 ![Compatible with Model Driven App](https://img.shields.io/badge/Model%20Driven%20App-742774?logo=powerapps&logoColor=white)
 ![Type standard](https://img.shields.io/badge/Type-Standard-742774)
 ![Template Field](https://img.shields.io/badge/Template-Field-informational)
-![Version 1.6.1](https://img.shields.io/badge/Version-1.6.1-success)
+![Version 1.7.0](https://img.shields.io/badge/Version-1.7.0-success)
 [![Sponsor on Github](https://img.shields.io/badge/Sponsor%20this%20component-323330?logo=githubsponsors)](https://github.com/sponsors/khoait)
 
 PolyLookup is a multi-select control in Model Driven App. It allows users to select one or more items from a list of options.
@@ -28,17 +28,19 @@ PolyLookup control supports various types of relationships such as OOTB N-N rela
 
 | Property               | Usage | Type            | Description |
 | ---------------------- | ------| --------------- | ----------- | 
-| **Bound Field***       | bound | SingleLine.Text / SingleLine.TextArea / MultipleLine  | The field to host the control and output value |
-| **Relationship Type*** | input | Enum (Yes/No)   | Many to many / Custom N-N / Connection. |
-| **Relationship Name*** | input | SingleLine.Text | N-N: The relationship name to the associated table. Custom N-N: The relationship name from the current table to the intermediate table. Connection: Connected From relationship name |
-| **Relationship 2 Name*** _(required for Custom N-N and Connection)_ | input | SingleLine.Text | N-N: Not applicable. Custom N-N: The relationship name from the intermediate table to the associated table. Connection: Connected To relationship name |
-| **Should Output Selected Text***   | input | Enum            | Whether the control should output selected items as text |
-| Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
-| Lookup View            | input | SingleLine.Text / SingleLine.TextArea / MultipleLine | Lookup View configuration. Value can be a static text or bound to a field on the form, the value can be: 1 - a FetchXML, 2 - a OData URL to a column of a record containing a FetchXML, 3 - An environment variable logical name containing a FetchXML, 4 - System View name |
+| **Bound Field***       | bound | SingleLine.Text <br> SingleLine.TextArea <br> MultipleLine  | The field to host the control and output value |
+| **Relationship Type*** | input | Enum <br> `Many to many` `Custom N-N` `Connection`   | Relationship type between tables |
+| **Relationship Name*** | input | SingleLine.Text |- N-N: The relationship name to the associated table.<br>- Custom N-N: The relationship name from the current table to the intermediate table.<br>- Connection: Connected From relationship name |
+| **Relationship 2 Name*** _(required for Custom N-N and Connection)_ | input | SingleLine.Text |- N-N: Not applicable.<br>- Custom N-N: The relationship name from the intermediate table to the associated table.<br>- Connection: Connected To relationship name |
+| **Should Output Selected Text***   | input | Enum <br> `Yes` `No`            | Whether the control should output selected items as text |
+| Output Selected Field _(required if you want to use the control in Create form)_  | input | SingleLine.Text <br> SingleLine.TextArea <br> MultipleLine | The field to output the selected records as a JSON array. Can be the same as "Bound Field" |
+| Lookup View            | input | SingleLine.Text <br> SingleLine.TextArea <br> MultipleLine | Lookup View configuration. Value can be a static text or bound to a field on the form, the value can be:<br>1. a FetchXML<br>2. a OData URL to a column of a record containing a FetchXML<br>3. An environment variable logical name containing a FetchXML<br>4. System View name |
 | Item Limit             | input | Whole.None      | Maximum number of selected items |
-| Show Icon              | input | Enum (None / Use Entity Icon / Use Record Image). Default: None | Whether to show an icon in option item. |
-| Allow Quick Create     | input | Enum (Yes/No)   | Enable or disable the Quick Create button |
-| Tag Action             | input | Enum (None/Open Inline/Open Dialog/Open Inline (intersect relationship)/Open Dialog intersect relationship)   | Perform an action when a tag is clicked. Default: None |
+| Show Icon              | input | Enum <br> `None` `Use Entity Icon` `Use Record Image`. Default: `None` | Whether to show an icon in option item. |
+| Allow Quick Create     | input | Enum <br> `Yes` `No`   | Enable or disable the Quick Create button |
+| Tag Action             | input | Enum `None` `Open Inline` `Open Dialog` `Open Inline (intersect relationship)` `Open Dialog intersect relationship`   | Perform an action when a tag is clicked. Default: None |
+| selectedItemTemplate   | input | SingleLine.Text | Dynamic template to display selected option text. Default to the first column in the lookup view if not provided. |
+| showOptionDetails      | input | Enum <br>`Collapsed` `Expanded` `Tooltip` | Option to show more details in suggestion list. Default: Collapsed. |
 | Language Pack Path     | input | SingleLine.Text | Path to a resx web resource, relative to the environment url (eg. /webresources/new_/resx/PolyLookup.1033.resx), to be used as Language Pack. Default to English if not provided. |
 
 ** is a required prop
@@ -389,6 +391,10 @@ the value passed to the `Language Pack Path` can be relative and won't need the 
 - ❌ N:N relationship is not supported in Mobile Offline Mode. More details here: https://learn.microsoft.com/en-us/power-apps/mobile/offline-capabilities#limitations
 
 # CHANGELOG
+## 1.7.0
+- bug fixes
+- enhancements
+
 ## 1.6.1
 - fixed minor bugs
 
