@@ -173,7 +173,7 @@ If "Allow Quick Create" table setting isn't enabled, the main form will be used 
 
 Look View property is where you configure a custom query (FetchXML) which is used to retrieve including _sort_, _filter_, and display extended info in the suggestion items in the dropdown.
 
-From v1.0.5, Lookup View becomes more powerful. Besides System View name, there are more ways to provide a FetchXML:
+From v1.5.0, Lookup View becomes more powerful. Besides System View name, there are more ways to provide a FetchXML:
 - Static FetchXML: FetchXML can be stored as text in the control property.
 - OData URL: an OData URL to retrieve a single column that contains the FetchXML. For example, `/new_myconfigurations(00000000-0000-0000-0000-000000000001)/new_value`. See more here: [https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/retrieve-entity-using-web-api#retrieve-a-single-property-value?WT.mc_id=DX-MVP-5004717)
 - Environment Variable: FetchXML can be stored in an environment variable. Learn more about environment variable here: [https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables?WT.mc_id=DX-MVP-5004717)
